@@ -12,14 +12,14 @@ loading into Redshift.  This step will give you copies of your upstream data in 
 Since Redshift supports a sub-set of column types that PostgreSQL supports, the dump of data
 is setup to map various column types (like arrays or hstore) to new types, which Redshift does support.
 
-![ETL Flow diagram](https://github.com/harrystech/arthur-redshift-etl.wiki/blob/master/images/ETL_from_PostgreSQL_to_Redshift.png)
+![ETL Flow diagram](https://github.com/harrystech/arthur-redshift-etl/blob/master/wiki/ETL_from_PostgreSQL_to_Redshift.png)
 
 Once the upstream data is loaded, it can be transformed.  Your upstream data sources are likely
 created with their application in mind (such as your e-commerce web site or your marketing tool).
 This data should be conformed and be made ready for easy & fast queries.  For great query
 performance, consider transforming your data into star schemas.
 
-![Organizing data model](https://github.com/harrystech/arthur-redshift-etl.wiki/blob/master/images/ETL_as_Percolator.png)
+![Organizing data model](https://github.com/harrystech/arthur-redshift-etl/blob/master/wiki/ETL_as_Percolator.png)
 
 The [*Hyppo*](https://github.com/harrystech/hyppo-source-api) database is where we aggregate third-party data, like shipping or payment information.  The integration manager for *Hyppo* is also available as open-source project.
 
