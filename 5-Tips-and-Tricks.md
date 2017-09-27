@@ -110,8 +110,8 @@ TRUNCATE redshift_etl.events
 ;
 
 COPY redshift_etl.events
-FROM 'dynamodb://redshift-etl-events-production'
-IAM_ROLE 'arn:aws:iam::<account>:role/harrys-dw-role-redshift-copy'
+FROM 'dynamodb://redshift-etl-events_production'
+IAM_ROLE 'arn:aws:iam::<account>:role/dw-vpc-dev-RedshiftCopyCole-UNIQUEID'
 READRATIO 200
 COMPUPDATE OFF
 STATUPDATE OFF
