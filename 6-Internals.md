@@ -1,4 +1,4 @@
-# Internals of Harry's Redshift ETL
+# Internals of the Arthur Redshift ETL
 
 ## Atomicity / transactions / consistency guarantees
 
