@@ -8,7 +8,7 @@ During development, it is often useful to "clone" an existing environment and do
 
 For example, to copy from an environment called "production":
 
-    $ cd harry-redshift-etl
+    $ cd arthur-redshift-etl
     $ source venv/bin/activate
     $ bin/sync_env.sh $MY_ETL_S3BUCKET production $NAME_OF_SHINY_NEW_ENV
     $ aws s3 cp config/credentials_testing.sh s3://$MY_ETL_S3BUCKET/$NAME_OF_SHINY_NEW_ENV/config/credentials_testing.sh
@@ -17,7 +17,7 @@ For example, to copy from an environment called "production":
 
 ### 2. (Optional) Deploy Code
 
-You might want to run code you're working on instead of the code that came with the cloned environment, so you need to deploy a deploy after the copy in that case.
+You might want to run code you're working on instead of the code that came with the cloned environment, so you need to deploy after the copy in that case.
 
     $ arthur.py sync --prefix $NAME_OF_SHINY_NEW_ENV
 
@@ -30,7 +30,7 @@ The data manifest files in the cloned environment still point to the data files 
 ### 4. Kick Off Load
 
     # Double check first:
-    $ arthur.py ping 
+    $ arthur.py ping
     $ arthur.py load --prefix $NAME_OF_SHINY_NEW_ENV --dry-run
     # Do the real load (in the background)
     $ nohup arthur.py load --prefix $NAME_OF_SHINY_NEW_ENV &
