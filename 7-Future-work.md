@@ -1,4 +1,9 @@
-Some ideas from our roadmap:
+Some ideas from our roadmap that we're working on:
 * Screens
-* Better alerting
+    * Queries (in SQL) that can be run right after a table is loaded with data (or a view's definition is updated).
+    * "Warnings" will alert, "errors" will stop the ETL (and let it fall back to latest loaded data.
+    * Goal is to support queries that aren't (easily) expressed through table contraints.  For example, think about queries that would compare data between two tables.
 * ETL summary
+* Improved logging and alerting support
+    * There are some minor bugs around ingestion of logs into an ES cluster that need fixing (mostly around extra lines sneaking in from the activity monitor).
+    * Next step up though is an alert based on ES queries that would alert us to unusual behaviors or runtimes.
