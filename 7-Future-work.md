@@ -6,6 +6,9 @@ Some ideas from our roadmap that we're working on:
 * ETL summary
     * Initially around timing information (per step).
     * To include summaries of screens as well.
-* Improved logging and alerting support
+* Improved monitoring, logging and alerting support
     * There are some minor bugs around ingestion of logs into an ES cluster that need fixing (mostly around extra lines sneaking in from the activity monitor).
     * Next step up though is an alert based on ES queries that would alert us to unusual behaviors or runtimes.
+    * Allow to see running ETLs more easily based on their events
+* Better resilience to errors during extract or load (with potentially, partially stale data)
+* More consistent command line interface
