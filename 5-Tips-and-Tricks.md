@@ -78,11 +78,12 @@ You can copy this table into Redshift using these steps.
 
 ### Setting up a schema and table for the events
 
+As the ETL user, run:
 ```sql
-CREATE SCHEMA redshift_etl AUTHORIZATION etl;
-GRANT USAGE ON SCHEMA redshift_etl TO GROUP etl_ro;
+CREATE SCHEMA arthur_redshift_etl AUTHORIZATION etl;
+GRANT USAGE ON SCHEMA arthur_redshift_etl TO GROUP etl_ro;
 
-CREATE TABLE redshift_etl.events (
+CREATE TABLE arthur_redshift_etl.events (
     id BIGINT IDENTITY(1, 1),
     environment VARCHAR(255) NOT NULL ENCODE TEXT255,
     etl_id VARCHAR(32) NOT NULL ENCODE TEXT32K,
@@ -90,6 +91,7 @@ CREATE TABLE redshift_etl.events (
     monitor_id VARCHAR(32) NOT NULL ENCODE TEXT32K,
     step VARCHAR(32) ENCODE BYTEDICT,
     event VARCHAR(32) NOT NULL ENCODE BYTEDICT,
+    elapsed NUMERIC(18,6),
     "timestamp" NUMERIC(18,6) NOT NULL ENCODE DELTA,
     event_timestamp TIMESTAMP ENCODE DELTA,
     UNIQUE (etl_id, monitor_id, event)
@@ -98,7 +100,7 @@ DISTKEY ( monitor_id )
 SORTKEY ( environment, etl_id, target, step, event )
 ;
 
-GRANT SELECT ON redshift_etl.events TO GROUP etl_ro
+GRANT SELECT ON arthur_redshift_etl.events TO GROUP etl_ro
 ;
 ```
 
@@ -106,24 +108,25 @@ GRANT SELECT ON redshift_etl.events TO GROUP etl_ro
 
 Make sure that your read capacity is high enough, then run
 ```sql
-TRUNCATE redshift_etl.events
+TRUNCATE arthur_redshift_etl.events
 ;
 
-COPY redshift_etl.events
+# Look up the actual name of the role in IAM!
+COPY arthur_redshift_etl.events
 FROM 'dynamodb://dw-etl-prod-production-events'
-IAM_ROLE 'arn:aws:iam::<account>:role/dw-vpc-dev-RedshiftCopyRole-UNIQUEID'
+IAM_ROLE 'arn:aws:iam::<account>:role/dw-vpc-dev-RedshiftCopyRole-<UNIQUEID>'
 READRATIO 200
 COMPUPDATE OFF
 STATUPDATE OFF
 ;
 
-UPDATE redshift_etl.events
+UPDATE arthur_redshift_etl.events
 SET event_timestamp = timestamp 'epoch' + "timestamp" * interval '1 second'
 ;
 
-ANALYZE redshift_etl.events
+ANALYZE arthur_redshift_etl.events
 ;
 
-SELECT COUNT(*) FROM redshift_etl.events
+SELECT COUNT(*) FROM arthur_redshift_etl.events
 ;
 ```
